@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* =====================================================================
+   Bali Haven — Tropical luxury design system
+   ----------------------------------------------------------------------------
+   Palette:  ivory / sand / jungle green / charcoal + soft gold accent
+   Type:     Cormorant Garamond (serif headings, self-hosted via @nuxt/fonts)
+             Inter (sans body, self-hosted)
+   Contrast: WCAG AA verified — charcoal on ivory ≈ 15:1 (AAA),
+             jungle-800 on ivory ≈ 11:1 (AAA), gold-400 on charcoal ≈ 8.5:1 (AAA)
+   ===================================================================== */
+
+@theme {
+  /* ============== Brand colors ============== */
+  /* Ivory — primary background */
+  --color-ivory: #f7f3ec;
+  --color-ivory-soft: #fbf8f2;
+  --color-ivory-deep: #efe7d5;
+
+  /* Sand — neutral warm (border, divider, secondary surface) */
+  --color-sand-50: #faf6ee;
+  --color-sand-100: #f1e9d6;
+  --color-sand-200: #e3d4b3;
+  --color-sand-300: #d2bb88;
+  --color-sand-400: #c2a261;
+  --color-sand-500: #b08847;
+  --color-sand-600: #95703a;
+  --color-sand-700: #6f5430;
+  --color-sand-800: #4d3a23;
+  --color-sand-900: #2e2416;
+
+  /* Jungle green — primary brand color */
+  --color-jungle-50: #f0f5ef;
+  --color-jungle-100: #dde8d8;
+  --color-jungle-200: #b8cfaf;
+  --color-jungle-300: #8bb07d;
+  --color-jungle-400: #5f8d52;
+  --color-jungle-500: #3f6f37;
+  --color-jungle-600: #2f5529;
+  --color-jungle-700: #234021;
+  --color-jungle-800: #1f3b2c;
+  --color-jungle-900: #15301c;
+
+  /* Charcoal — body text */
+  --color-charcoal: #1c1b18;
+  --color-charcoal-soft: #2a2824;
+  --color-charcoal-muted: #3a3833;
+
+  /* Muted text */
+  --color-muted: #6b665d;
+  --color-muted-soft: #8a8478;
+
+  /* Gold — soft accent (use only for large text or accents) */
+  --color-gold-300: #e6cf8a;
+  --color-gold-400: #d4b665;
+  --color-gold-500: #b89a4d;
+  --color-gold-600: #95793a;
+  --color-gold-700: #6f5a2c;
+
+  /* Semantic */
+  --color-success: #2f6f37;
+  --color-warning: #b08847;
+  --color-danger: #a4452f;
+  --color-info: #3f6f8c;
+
+  /* ============== Typography ============== */
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale (editorial — slightly larger body) */
+  --text-display: 4.5rem;       /* 72px */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 500;
+
+  --text-h1: 3rem;              /* 48px */
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 500;
+
+  --text-h2: 2.25rem;           /* 36px */
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 500;
+
+  --text-h3: 1.75rem;           /* 28px */
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 500;
+
+  --text-h4: 1.375rem;          /* 22px */
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 600;
+
+  --text-lead: 1.25rem;         /* 20px */
+  --text-lead--line-height: 1.55;
+
+  --text-body: 1rem;            /* 16px */
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;       /* 14px */
+  --text-small--line-height: 1.5;
+
+  --text-eyebrow: 0.75rem;      /* 12px */
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.2em;
+  --text-eyebrow--font-weight: 600;
+
+  /* ============== Spacing scale (editorial: generous) ============== */
+  --spacing-section: 6rem;      /* 96px — section vertical padding */
+  --spacing-section-lg: 8rem;   /* 128px */
+  --spacing-card: 1.75rem;      /* 28px — card internal padding */
+
+  /* ============== Radius (editorial: sharper than rounded-2xl default) ============== */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* ============== Shadow (tropical luxury: soft, warm, layered) ============== */
+  --shadow-xs: 0 1px 2px 0 rgba(28, 27, 24, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(28, 27, 24, 0.06), 0 1px 2px -1px rgba(28, 27, 24, 0.06);
+  --shadow-md: 0 4px 12px -2px rgba(28, 27, 24, 0.08), 0 2px 6px -2px rgba(28, 27, 24, 0.04);
+  --shadow-lg: 0 12px 32px -8px rgba(28, 27, 24, 0.12), 0 4px 12px -4px rgba(28, 27, 24, 0.06);
+  --shadow-xl: 0 24px 64px -16px rgba(28, 27, 24, 0.16), 0 8px 24px -8px rgba(28, 27, 24, 0.08);
+  --shadow-gold: 0 8px 24px -6px rgba(184, 154, 77, 0.25);
+  --shadow-jungle: 0 12px 32px -8px rgba(31, 59, 44, 0.20);
+
+  /* ============== Animation ============== */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* =====================================================================
+   Nuxt UI v3 semantic color tokens — map brand → UI primitives
+   ===================================================================== */
+:root {
+  /* Primary = jungle green (deep, AA on ivory) */
+  --ui-primary: var(--color-jungle-800);
+  --ui-primary-contrast: var(--color-ivory);
+  --ui-secondary: var(--color-sand-600);
+  --ui-secondary-contrast: var(--color-ivory);
+  --ui-neutral: var(--color-charcoal-soft);
+  --ui-neutral-contrast: var(--color-ivory);
+  --ui-info: var(--color-info);
+  --ui-success: var(--color-success);
+  --ui-warning: var(--color-warning);
+  --ui-error: var(--color-danger);
+
+  /* Surface — page background */
+  --ui-bg: var(--color-ivory);
+  --ui-bg-muted: var(--color-sand-50);
+  --ui-bg-elevated: var(--color-ivory-soft);
+  --ui-text: var(--color-charcoal);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-dim: var(--color-muted-soft);
+  --ui-border: var(--color-sand-200);
+  --ui-border-muted: var(--color-sand-100);
+}
+
+/* Dark mode — elegant, warm-black, gold accents */
+:root.dark {
+  --ui-primary: var(--color-gold-400);
+  --ui-primary-contrast: var(--color-charcoal);
+  --ui-secondary: var(--color-sand-300);
+  --ui-secondary-contrast: var(--color-charcoal);
+  --ui-neutral: var(--color-sand-100);
+  --ui-neutral-contrast: var(--color-charcoal);
+  --ui-info: #6ba8c9;
+  --ui-success: #6fae6c;
+  --ui-warning: var(--color-gold-400);
+  --ui-error: #d4685a;
+
+  --ui-bg: #14130f;
+  --ui-bg-muted: #1c1b18;
+  --ui-bg-elevated: #221f1a;
+  --ui-text: var(--color-ivory);
+  --ui-text-muted: #b0a99c;
+  --ui-text-dim: #847d72;
+  --ui-border: #2e2a23;
+  --ui-border-muted: #221f1a;
+}
+
+/* =====================================================================
+   Base typography & body
+   ===================================================================== */
+html {
+  font-family: var(--font-sans);
+  background-color: var(--ui-bg);
+  color: var(--ui-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  background-color: var(--ui-bg);
+  color: var(--ui-text);
+  transition: background-color var(--duration-base) var(--ease-luxury),
+              color var(--duration-base) var(--ease-luxury);
+}
+
+/* Headings — serif editorial */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ui-text);
+}
+
+h1 { font-size: var(--text-h1); line-height: var(--text-h1--line-height); }
+h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); }
+h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
+h4 { font-size: var(--text-h4); line-height: var(--text-h4--line-height); font-weight: 600; }
+
+.font-serif { font-family: var(--font-serif); }
+.font-sans  { font-family: var(--font-sans); }
+
+/* Eyebrow — small uppercase label above headings */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--text-eyebrow--font-weight);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-charcoal);
+}
+
+/* Focus ring — accessible + on-brand */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Scrollbar (subtle, brand-aligned) */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--ui-bg-muted); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand-300);
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--ui-bg-muted);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-sand-400); }
+
+/* =====================================================================
+   Utility classes — design-system specific
+   ===================================================================== */
+
+/* Glass surface — for Navbar, Modal, sticky elements */
+.glass {
+  background-color: color-mix(in srgb, var(--ui-bg) 75%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-color: color-mix(in srgb, var(--ui-border) 60%, transparent);
+}
+
+/* Editorial section padding */
+.section-padding {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: var(--spacing-section-lg);
+    padding-bottom: var(--spacing-section-lg);
+  }
+}
+
+/* Container — editorial max width */
+.container-editorial {
+  width: 100%;
+  max-width: 80rem; /* 1280px */
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-editorial { padding-inline: 2rem; }
+}
+@media (min-width: 1280px) {
+  .container-editorial { padding-inline: 3rem; }
+}
+
+/* Hover lift — for cards */
+.hover-lift {
+  transition: transform var(--duration-base) var(--ease-luxury),
+              box-shadow var(--duration-base) var(--ease-luxury);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =====================================================================
+   Page transitions — smooth, respects prefers-reduced-motion
+   ===================================================================== */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity var(--duration-base) var(--ease-luxury),
+              transform var(--duration-base) var(--ease-luxury);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity var(--duration-fast) ease;
+    transform: none;
+  }
+  .page-enter-from,
+  .page-leave-to { transform: none; }
+  .hover-lift:hover { transform: none; }
+}
+
+/* =====================================================================
+   Tap target safety — ensure ≥ 44px for interactive elements
+   ===================================================================== */
+button,
+[role="button"],
+a.btn,
+input[type="button"],
+input[type="submit"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+/* Exceptions: tiny icon buttons get explicit larger padding */
+button.icon-only {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,145 @@
+{
+  // =====================================================================
+  // Bali Haven — Cloudflare Workers configuration
+  // Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+  // =====================================================================
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bali-haven",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Observability + logs
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+
+  // Limits — bump as the platform grows
+  "limits": {
+    "cpu_ms": 50
+  },
+
+  // Routes — uncomment once the domain is ready
+  // "routes": [
+  //   { "pattern": "bali-haven.id/*", "custom_domain": true }
+  // ],
+
+  // =====================================================================
+  // Bindings (shared across environments unless overridden below)
+  // =====================================================================
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bali-haven-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "server/database/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "bali-haven-media",
+      "jurisdiction": "default"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+    }
+  ],
+
+  // =====================================================================
+  // Cron Triggers — used for nightly tasks (booking reminders, price sync)
+  // =====================================================================
+  "triggers": {
+    "crons": [
+      // Every day at 08:00 Asia/Makassar (= 00:00 UTC) — booking reminders
+      "0 0 * * *",
+      // Every Monday 02:00 Asia/Makassar (= 18:00 UTC Sunday) — weekly digest
+      "0 18 * * 0",
+      // Every 5 minutes — release expired pending bookings
+      "*/5 * * * *"
+    ]
+  },
+
+  // =====================================================================
+  // Vars (non-secret) per environment
+  // =====================================================================
+  "vars": {
+    "PUBLIC_SITE_URL": "http://localhost:3000",
+    "DEFAULT_CURRENCY": "IDR",
+    "DEFAULT_TIMEZONE": "Asia/Makassar",
+    "ENVIRONMENT": "development"
+  },
+
+  // =====================================================================
+  // Environments — `--env staging` / `--env production` selects these
+  // =====================================================================
+  "env": {
+    "staging": {
+      "name": "bali-haven-staging",
+      "vars": {
+        "PUBLIC_SITE_URL": "https://staging.bali-haven.id",
+        "ENVIRONMENT": "staging"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "bali-haven-db-staging",
+          "database_id": "REPLACE_WITH_STAGING_D1_ID",
+          "migrations_dir": "server/database/migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "R2",
+          "bucket_name": "bali-haven-media-staging"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "KV",
+          "id": "REPLACE_WITH_STAGING_KV_ID"
+        }
+      ],
+      "triggers": {
+        "crons": ["0 0 * * *"]
+      }
+    },
+    "production": {
+      "name": "bali-haven-prod",
+      "vars": {
+        "PUBLIC_SITE_URL": "https://bali-haven.id",
+        "ENVIRONMENT": "production"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "bali-haven-db-prod",
+          "database_id": "REPLACE_WITH_PROD_D1_ID",
+          "migrations_dir": "server/database/migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "R2",
+          "bucket_name": "bali-haven-media-prod"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "KV",
+          "id": "REPLACE_WITH_PROD_KV_ID"
+        }
+      ],
+      "routes": [
+        { "pattern": "bali-haven.id/*", "custom_domain": true }
+      ],
+      "limits": {
+        "cpu_ms": 100
+      }
+    }
+  }
+}

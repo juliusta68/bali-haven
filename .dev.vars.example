@@ -1,0 +1,36 @@
+# =====================================================================
+# Bali Haven — local development secrets
+# Copy this file to `.dev.vars` and fill in real values.
+# `.dev.vars` is loaded automatically by `wrangler dev` / `nuxt dev` (via Nitro).
+# NEVER commit `.dev.vars` — it is gitignored.
+# =====================================================================
+
+# --- App ---
+PUBLIC_SITE_URL=http://localhost:3000
+ENVIRONMENT=development
+
+# --- Auth (nuxt-auth-utils) ---
+# 32+ random bytes; generate with: `openssl rand -base64 32`
+NUXT_SESSION_PASSWORD=replace_with_32_plus_random_characters_do_not_use_in_prod
+
+# --- OAuth providers (filled in later phases) ---
+OAUTH_GOOGLE_CLIENT_ID=
+OAUTH_GOOGLE_CLIENT_SECRET=
+
+# --- Payments (Midtrans Snap sandbox) ---
+# Sandbox keys from https://dashboard.sandbox.midtrans.com/settings/config_info
+MIDTRANS_SERVER_KEY=SB-Mid_server-REPLACE_WITH_YOUR_SANDBOX_SERVER_KEY
+MIDTRANS_CLIENT_KEY=SB-Mid_client-REPLACE_WITH_YOUR_SANDBOX_CLIENT_KEY
+
+# --- Email (Resend) ---
+RESEND_API_KEY=re_REPLACE_WITH_YOUR_RESEND_API_KEY
+BOOKING_FROM_EMAIL=Bali Haven <bookings@bali-haven.id>
+
+# --- Storage (when using R2 presigned URLs) ---
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_ACCOUNT_ID=
+
+# --- Analytics / SEO (later phase) ---
+PLAUSIBLE_DOMAIN=
+POSTHOG_KEY=

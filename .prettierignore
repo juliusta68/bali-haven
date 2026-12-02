@@ -1,0 +1,8 @@
+.output
+.nuxt
+.wrangler
+.data
+dist
+node_modules
+pnpm-lock.yaml
+server/db/migrations
